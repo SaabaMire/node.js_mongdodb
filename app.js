@@ -9,6 +9,7 @@ async function run() {
     console.log("Connected to MongoDB");
     const db = client.db("university");
     const students = db.collection("students");
+
 // insert one
     const result = await students.insertOne({
       name: "Farhia",
@@ -33,7 +34,7 @@ console.log("Inserted Many studens data:", insertMany.insertedCount);
 // Findall
 const all_Students = await students.find().toArray();
 console.log("All Students:", all_Students);
-
+;
 //  name and deparment use projection
 const projection = await students
   .find({}, { projection: { name: 1, department: 1, _id: 0 } })
@@ -46,6 +47,7 @@ const update_one = await students.updateOne(
   { $set: { name: "Suleyman" } }
 );
 console.log("Updated One:", update_one.modifiedCount);
+
 const updateOne = await students.updateOne(
   { department: "nursing" },
   { $set: { department: "public admistration" } }
